@@ -88,3 +88,8 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;p
 .steps li{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:10px;padding:14px 14px 16px}
 .hero h1{max-width:12.5em}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+
+table.areas{font-size:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:20px}
+table.areas th,table.areas td{padding:14px 16px;border-bottom:1px solid var(--line)}table.areas thead th{background:var(--tealtint);font-size:14px;letter-spacing:.04em}
+table.areas tbody th{font-weight:700;white-space:nowrap}table.areas tr:last-child>*{border-bottom:0}
+@media(max-width:700px){table.areas thead{position:absolute;left:-999px}table.areas,table.areas tbody,table.areas tr,table.areas th,table.areas td{display:block;width:100%}table.areas tr{padding:12px 0;border-bottom:1px solid var(--line)}table.areas tbody th{white-space:normal;border:0;padding-bottom:2px}table.areas td{border:0;padding:2px 16px}}

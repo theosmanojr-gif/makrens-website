@@ -65,4 +65,5 @@ Branch: `consulting-preview` (nothing here is published; `main` is untouched and
 4. Contact: confirm the inbox, who receives enquiries, retention and deletion practice (the privacy notice is a draft describing email-only handling).
 5. Sidey status label ("Private beta"), platforms and claims, unchanged from the current site.
 6. Whether to show the Consulting demonstration publicly now.
-7. Internal price hypotheses were left out of all public files on purpose.
+7. Your nine-area list was used as follows: business consulting, automation and integration, websites and digital solutions, data and decision support, and maintenance and support appear on the Consulting services page ("Areas we can help with"). Digital assistance is Sidey. Software products, service access and coordination, and everyday services and physical products appear on the parent only as directions being explored, not services. Please confirm you can deliver data and decision support (dashboards, reporting, analysis) and procurement improvement now, or tell me to remove them.
+8. Internal price hypotheses were left out of all public files on purpose.

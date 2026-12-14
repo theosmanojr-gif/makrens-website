@@ -122,6 +122,17 @@ for _k,_v in list(globals().items()):
     if _k.startswith('IC_'): home = home.replace('{'+_k+'}', _v)
 write('', page('', 'MAKRENS Consulting | Process improvement and workflow automation', 'MAKRENS Consulting helps small businesses simplify processes, connect everyday tools and build practical digital workflows.', home))
 
+AREAS = '''
+<div class="svc" id="areas"><h2>Areas we can help with</h2>
+<p class="lead">We lead with process assessment and workflow automation. The areas below are how a project can grow from there. Each is scoped after we understand your needs, and we say plainly if something is outside what we can do well.</p>
+<div class="scroll"><table class="areas"><thead><tr><th scope="col">Area</th><th scope="col">What it covers</th><th scope="col">Examples</th></tr></thead><tbody>
+<tr><th scope="row">Business consulting</th><td>Understand problems and improve how a business operates</td><td>Process assessment, workflow redesign, operational efficiency, procurement improvement</td></tr>
+<tr><th scope="row">Automation and integration</th><td>Reduce repeated work and connect systems</td><td>Approvals, reminders, data entry, reporting automation, connecting existing applications</td></tr>
+<tr><th scope="row">Websites and digital solutions</th><td>Build practical tools for a business</td><td>Websites, customer portals, internal applications, enquiry systems, business trackers</td></tr>
+<tr><th scope="row">Data and decision support</th><td>Make business information easier to use</td><td>Dashboards, reporting, data consolidation, operational analysis</td></tr>
+<tr><th scope="row">Maintenance and support</th><td>Keep delivered solutions useful</td><td>Website maintenance, application support, troubleshooting, ongoing improvements</td></tr>
+</tbody></table></div></div>
+'''
 # ---------------- Services ----------------
 def svc(id, title, who, problem, deliver, inputs, bounds, accept, cta='Discuss this service', note=''):
     li = lambda items: '<ul>' + ''.join('<li>%s</li>' % esc(i) for i in items) + '</ul>'
@@ -146,7 +157,7 @@ services = '''<section class="tight"><div class="wrap"><p class="crumb"><a href=
  ['Support under a separately agreed scope', 'Stated included time and response expectations'],
  ['Named contacts', 'A way to report issues'],
  ['Optional', 'Exclusions and third-party costs are written down', 'No round-the-clock or uptime promise'],
- 'Included time and response expectations are written into the agreement.', 'Ask about care') + '''
+ 'Included time and response expectations are written into the agreement.', 'Ask about care') + AREAS + '''
 <div class="svc"><h2>Pricing</h2><p class="lead">Project-based pricing, agreed after understanding your requirements. Every proposal defines deliverables, exclusions, milestones and third-party costs before work begins.</p></div>
 <div class="svc"><h2>Common questions</h2>
 <details><summary>Do I need a technical specification?</summary><p>No. Begin with the workflow and the outcome you want.</p></details>
