@@ -71,3 +71,24 @@ footer.site small{display:block;margin-top:32px;color:var(--muted)}
 .areas li{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
 .areas b{display:block;font:600 21px/1.2 var(--serif);margin-bottom:6px;color:var(--ink)}.areas span{color:var(--muted)}
 @media(max-width:860px){.areas{grid-template-columns:1fr}}
+/* photos and motion */
+.pband{padding:72px 0;background:var(--bg)}
+.pstrip{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.pstrip figure{margin:0;overflow:hidden;border-radius:16px;aspect-ratio:4/5;box-shadow:0 20px 36px -26px rgba(19,35,59,.45)}
+.pstrip figure:first-child{aspect-ratio:auto}
+.pstrip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pstrip figure:hover img{transform:scale(1.05)}
+.pq{font:400 clamp(26px,3.6vw,40px)/1.2 var(--serif);color:var(--ink);margin:36px 0 0;max-width:20em}
+.pwide{position:relative;min-height:340px;display:flex;align-items:center;color:#fff;overflow:hidden}
+.pw-img{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);animation:kb 24s ease-in-out infinite alternate}
+.pwide::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,24,44,.82),rgba(11,24,44,.35));z-index:1}
+.pw-txt{position:relative;z-index:2;padding-block:72px}.pwide .pq{color:#fff;margin:0}
+@keyframes kb{from{transform:scale(1.04) translateX(0)}to{transform:scale(1.12) translateX(-2%)}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.rv.in{opacity:1;transform:none}
+.areas li,.cards .card,.steps li,.princ li{transition:box-shadow .25s,border-color .25s,opacity .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms),transform .8s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.areas li:hover,.cards .card:hover{transform:translateY(-4px);box-shadow:0 18px 30px -22px rgba(19,35,59,.5);border-color:#b4c6dc}
+.hero figure{animation:fl 7s ease-in-out 5s infinite}
+@keyframes fl{50%{transform:translateY(-6px)}}
+@media(max-width:860px){.pstrip{grid-template-columns:1fr}.pstrip figure,.pstrip figure:first-child{aspect-ratio:3/2}}
+@media(prefers-reduced-motion:reduce){.pw-img,.hero figure{animation:none}.rv{opacity:1;transform:none}.pstrip img{transition:none}}
