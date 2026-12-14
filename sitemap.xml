@@ -2,6 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://makrens.com/</loc></url>
   <url><loc>https://makrens.com/sidey/</loc></url>
+  <url><loc>https://makrens.com/consulting/</loc></url>
+  <url><loc>https://makrens.com/consulting/services/</loc></url>
+  <url><loc>https://makrens.com/consulting/approach/</loc></url>
+  <url><loc>https://makrens.com/consulting/about/</loc></url>
+  <url><loc>https://makrens.com/consulting/contact/</loc></url>
+  <url><loc>https://makrens.com/consulting/privacy/</loc></url>
   <url><loc>https://makrens.com/privacy.html</loc></url>
   <url><loc>https://makrens.com/terms.html</loc></url>
 </urlset>
