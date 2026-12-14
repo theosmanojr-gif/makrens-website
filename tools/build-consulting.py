@@ -8,9 +8,9 @@ ORIGIN = 'https://consulting.makrens.com'   # proposed final address, NOT yet co
 NOINDEX = True                              # preview: keep out of search engines. Set False at launch.
 EMAIL = 'contact@makrens.com'               # candidate address, delivery not yet tested.
 esc = html.escape
-MARK = '<svg viewBox="0 0 122 64" aria-hidden="true" focusable="false"><g fill="none" stroke-width="8" stroke-linejoin="round"><path d="M8 60V8L30 40L52 8V60" stroke="#123F52"/><path d="M108.4 16.6A24 24 0 1 0 108.4 47.4" stroke="#147D7A"/></g></svg>'
+MARK = '<svg viewBox="0 0 122 64" aria-hidden="true" focusable="false"><g fill="none" stroke-width="8" stroke-linejoin="round"><path d="M8 60V8L30 40L52 8V60" stroke="#FFFFFF"/><path d="M108.4 16.6A24 24 0 1 0 108.4 47.4" stroke="#E8A04A"/></g></svg>'
 
-def icon(d): return '<svg class="ico" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="#147D7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</svg>' % d
+def icon(d): return '<svg class="ico" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="#C26A12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</svg>' % d
 IC_COPY = icon('<rect x="4" y="9" width="14" height="18" rx="2"/><path d="M10 5h14a2 2 0 0 1 2 2v16"/><path d="M8 15h6M8 20h6"/>')
 IC_MSG = icon('<path d="M5 7h22v14H14l-6 5v-5H5z"/><path d="M12 12h8M12 16h5"/>')
 IC_REPORT = icon('<rect x="5" y="5" width="22" height="22" rx="2"/><path d="M10 21v-5M16 21V11M22 21v-8"/>')
@@ -39,10 +39,10 @@ def page(path, title, desc, body, current=None, extra_js=''):
     robots = '<meta name="robots" content="noindex, nofollow">' if NOINDEX else ''
     return f'''<!doctype html>
 <html lang="en">
-<head><meta charset="utf-8">
+<head><meta charset="utf-8"><script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{robots}
-<meta name="theme-color" content="#123F52">
+<meta name="theme-color" content="#0B1626">
 <link rel="icon" href="{up}brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="{up}brand/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="{up}brand/apple-touch-icon.png">
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MAKRENS Consulting"><meta property="og:url" content="{canon}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta name="twitter:card" content="summary">
@@ -61,8 +61,8 @@ def page(path, title, desc, body, current=None, extra_js=''):
 <div><a class="logo" href="{up}" aria-label="MAKRENS Consulting home">{MARK}<span><b>MAKRENS</b><i>Consulting</i></span></a><p class="muted" style="margin-top:12px">Part of <a href="/" data-site="parent">MAKRENS</a>.</p></div>
 <div><h2>Explore</h2><ul>{''.join('<li><a href="%s%s">%s</a></li>' % (up, p, t) for p, t in NAV)}</ul></div>
 <div><h2>More</h2><ul><li><a href="{up}privacy/">Enquiry privacy notice</a></li><li><a href="/" data-site="parent">MAKRENS</a></li><li><a href="/sidey/" data-site="sidey">Sidey by MAKRENS</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
-</div><small>&copy; 2026 MAKRENS</small></div></footer>
-<script src="{up}js/site-links.js"></script>{extra_js}
+</div><small>&copy; 2026 MAKRENS. Photos: Yan Krukau, Edmond Dant&egrave;s and Artem Podrez on Pexels; they illustrate the work and are not clients.</small></div></footer>
+<script src="{up}js/site-links.js"></script><script src="{up}js/motion.js"></script>{extra_js}
 </body></html>'''
 
 def write(path, content):
@@ -72,50 +72,61 @@ def write(path, content):
 
 # ---------------- Home ----------------
 home = '''
-<section class="hero" aria-labelledby="h1"><div class="wrap g">
+<section class="hero dark" aria-labelledby="h1"><div class="wrap g">
 <div><p class="eyebrow">MAKRENS Consulting</p><h1 id="h1">Simplify the work that slows your business down.</h1>
 <p class="lead">We help small businesses improve processes, connect everyday tools and build practical digital solutions. Start with one workflow, agree on a useful outcome and build from there.</p>
 <div class="acts"><a class="btn" href="contact/">Discuss your workflow</a><a class="btn ghost" href="services/">Explore services</a></div></div>
-<figure class="flow">'''+FLOW_SVG+'''<figcaption>Illustrative flow, not a client result.</figcaption></figure>
+<figure class="pipe" aria-label="Illustration: a request moves to an approval step and is then completed and recorded"><span class="dot" aria-hidden="true"></span>
+<ol><li>Request submitted</li><li>Approval <span class="st" aria-hidden="true"><b>Approved</b><span>In review</span><span>Approved</span></span></li><li>Completed and recorded</li></ol>
+<figcaption>Illustrative flow, not a client result.</figcaption></figure>
 </div></section>
 
-<section class="alt" aria-labelledby="stuck-h"><div class="wrap">
-<h2 id="stuck-h">Where is work getting stuck?</h2>
+<section class="light" aria-labelledby="stuck-h"><div class="wrap">
+<p class="eyebrow rv">The problem</p><h2 id="stuck-h" class="rv">Where is work getting stuck?</h2>
 <div class="grid4">
-<div class="card">{IC_COPY}<h3>Repeated data entry</h3><p>The same details typed into several places.</p></div>
-<div class="card">{IC_MSG}<h3>Approvals lost in messages</h3><p>Nobody is sure who has said yes.</p></div>
-<div class="card">{IC_REPORT}<h3>Reports assembled by hand</h3><p>Hours of copying before anyone can read the numbers.</p></div>
-<div class="card">{IC_CHASE}<h3>Updates that need constant chasing</h3><p>Progress depends on someone remembering to ask.</p></div>
+<div class="card rv d1">{IC_COPY}<h3>Repeated data entry</h3><p>The same details typed into several places.</p></div>
+<div class="card rv d2">{IC_MSG}<h3>Approvals lost in messages</h3><p>Nobody is sure who has said yes.</p></div>
+<div class="card rv d3">{IC_REPORT}<h3>Reports assembled by hand</h3><p>Hours of copying before anyone can read the numbers.</p></div>
+<div class="card rv d3">{IC_CHASE}<h3>Updates that need constant chasing</h3><p>Progress depends on someone remembering to ask.</p></div>
 </div>
-<p class="lead" style="margin-top:28px">We find the unnecessary steps and missing connections, then agree on a practical improvement.</p>
+<p class="lead rv" style="margin-top:28px">We find the unnecessary steps and missing connections, then agree on a practical improvement.</p>
+<div class="ba rv">
+<figure><figcaption>Today</figcaption><svg class="tang" viewBox="0 0 320 200" role="img" aria-label="Illustration: four tools joined by tangled, crossing connections"><g><path d="M70 40C140 40 150 150 240 150"/><path d="M70 150C140 150 150 40 240 40"/><path d="M70 40C100 90 220 90 240 40"/><path d="M70 150C110 100 210 100 240 150"/><path d="M70 40C60 100 60 100 70 150"/></g>
+<g class="box"><rect class="box" x="20" y="22" width="86" height="36" rx="8"/><rect class="box" x="214" y="22" width="86" height="36" rx="8"/><rect class="box" x="20" y="132" width="86" height="36" rx="8"/><rect class="box" x="214" y="132" width="86" height="36" rx="8"/></g>
+<text x="63" y="45" text-anchor="middle">Email</text><text x="257" y="45" text-anchor="middle">Spreadsheet</text><text x="63" y="155" text-anchor="middle">Chat</text><text x="257" y="155" text-anchor="middle">Paper form</text></svg></figure>
+<figure><figcaption>Connected</figcaption><svg class="lane" viewBox="0 0 320 200" role="img" aria-label="Illustration: the same steps joined by one clear path ending in a check"><path class="line" d="M40 100H280"/><g class="box"><rect class="box" x="14" y="82" width="60" height="36" rx="8"/><rect class="box" x="130" y="82" width="60" height="36" rx="8"/><rect class="box" x="246" y="82" width="60" height="36" rx="8"/></g>
+<text x="44" y="105" text-anchor="middle">Enter</text><text x="160" y="105" text-anchor="middle">Approve</text><text x="276" y="105" text-anchor="middle">Done</text><path class="tick" d="M266 146l8 8 16-18"/></svg></figure>
+</div><p class="muted rv" style="font-size:14px;margin-top:10px">Illustrative diagrams, not client work.</p>
 </div></section>
 
-<section id="services" aria-labelledby="svc-h"><div class="wrap">
-<h2 id="svc-h">Three ways we work with you.</h2>
-<div class="grid3">
-<div class="card">{IC_MAP}<h3>Understand the process</h3><p>Map the workflow and prioritise changes.</p><a class="more" href="services/#process-clarity">Process Clarity Sprint</a></div>
-<div class="card">{IC_LINK}<h3>Connect the workflow</h3><p>Implement a small automation with clear exception handling.</p><a class="more" href="services/#automation-pilot">Workflow Automation Pilot</a></div>
-<div class="card">{IC_TOOL}<h3>Build the right digital tool</h3><p>Create a useful website, dashboard or carefully scoped portal.</p><a class="more" href="services/#websites-tools">Websites and business tools</a></div>
-</div></div></section>
-
-<section class="alt" aria-labelledby="app-h"><div class="wrap">
-<h2 id="app-h">Clear scope. Visible progress. Understandable handover.</h2>
-<ol class="steps"><li><b>Discover</b><span>Hear what happens today.</span></li><li><b>Map</b><span>Draw the real workflow.</span></li><li><b>Agree</b><span>Fix scope and checks.</span></li><li><b>Build</b><span>Implement the agreed piece.</span></li><li><b>Validate</b><span>Test against the agreement.</span></li><li><b>Hand over</b><span>Explain it so your team can run it.</span></li></ol>
-<p class="lead" style="margin-top:24px">Proposals set out deliverables, exclusions, acceptance checks and third-party costs before implementation.</p>
-<p><a class="more" href="approach/" style="font-weight:700">How we work, in detail</a></p>
+<section class="white" id="services" aria-labelledby="svc-h"><div class="wrap split">
+<figure class="photo rv"><img src="img/two-laptops.jpg" alt="Two colleagues working side by side on laptops" width="1200" height="900" loading="lazy"></figure>
+<div><p class="eyebrow rv">Services</p><h2 id="svc-h" class="rv">Three ways we work with you.</h2>
+<ul class="ticks rv d1"><li><b>Understand the process.</b> Map the workflow and prioritise changes. <a class="more" href="services/#process-clarity">Process Clarity Sprint</a></li>
+<li><b>Connect the workflow.</b> Implement a small automation with clear exception handling. <a class="more" href="services/#automation-pilot">Workflow Automation Pilot</a></li>
+<li><b>Build the right digital tool.</b> Create a useful website, dashboard or carefully scoped portal. <a class="more" href="services/#websites-tools">Websites and business tools</a></li></ul>
+<div class="acts rv d2"><a class="btn ghost" href="services/" style="color:var(--navy);border-color:var(--navy)">See every service</a></div></div>
 </div></section>
 
-<section aria-labelledby="demo-h"><div class="wrap">
-<h2 id="demo-h">See how a workflow can change.</h2>
-<p class="lead">A purchase-request workflow you can try yourself: submit, review, approve or reject, and inspect the record.</p>
-<p><span class="sample">Illustrative demonstration using fictional data. Not a client project.</span></p>
-<div class="acts"><a class="btn ghost" href="demo/">Try the demonstration</a></div>
+<section class="light" aria-labelledby="app-h"><div class="wrap">
+<p class="eyebrow rv">Approach</p><h2 id="app-h" class="rv">Clear scope. Visible progress. Understandable handover.</h2>
+<ol class="steps rv"><li><b>Discover</b><span>Hear what happens today.</span></li><li><b>Map</b><span>Draw the real workflow.</span></li><li><b>Agree</b><span>Fix scope and checks.</span></li><li><b>Build</b><span>Implement the agreed piece.</span></li><li><b>Validate</b><span>Test against the agreement.</span></li><li><b>Hand over</b><span>Explain it so your team can run it.</span></li></ol>
+<p class="lead rv" style="margin-top:28px">Proposals set out deliverables, exclusions, acceptance checks and third-party costs before implementation.</p>
+<p><a class="more" href="approach/" style="font-weight:900;border-bottom:2px solid var(--amber-l);text-decoration:none">How we work, in detail</a></p>
+</div></section>
+
+<section class="dark" aria-labelledby="demo-h"><div class="wrap split">
+<div><p class="eyebrow rv">Demonstration</p><h2 id="demo-h" class="rv">See how a workflow can change.</h2>
+<p class="lead rv d1">A purchase-request workflow you can try yourself: submit, review, approve or reject, and inspect the record.</p>
+<p class="rv d1"><span class="sample">Illustrative demonstration using fictional data. Not a client project.</span></p>
+<div class="acts rv d2"><a class="btn" href="demo/">Try the demonstration</a></div></div>
+<div class="mock rv d1" aria-hidden="true"><div class="row"><span>Standing desk <small>Requested by Asha</small></span><span class="st2"><span class="pill">pending</span><span class="pill app">approved</span></span></div><div class="row"><span>Label printer <small>Requested by Asha</small></span><span class="pill app">approved</span></div><div class="row"><span>Monitor <small>Requested by Asha</small></span><span class="pill rej">rejected</span></div></div>
 </div></section>
 
 <section class="band" aria-labelledby="close-h"><div class="wrap">
-<h2 id="close-h">Which workflow would you like to simplify?</h2>
-<p class="lead">Tell us what happens today, the tools involved and what a better outcome would look like.</p>
-<div class="acts"><a class="btn" href="contact/">Discuss your workflow</a></div>
+<h2 id="close-h" class="rv">Which workflow would you like to simplify?</h2>
+<p class="lead rv d1">Tell us what happens today, the tools involved and what a better outcome would look like.</p>
+<div class="acts rv d2"><a class="btn" href="contact/">Discuss your workflow</a></div>
 </div></section>
 '''
 for _k,_v in list(globals().items()):
@@ -139,7 +150,7 @@ def svc(id, title, who, problem, deliver, inputs, bounds, accept, cta='Discuss t
     return f'''<div class="svc" id="{id}"><h2>{esc(title)}</h2>{note}
 <dl><dt>Who it helps</dt><dd>{esc(who)}</dd><dt>A recognisable problem</dt><dd>{esc(problem)}</dd><dt>Deliverables</dt><dd>{li(deliver)}</dd><dt>What we need from you</dt><dd>{li(inputs)}</dd><dt>Scope boundaries</dt><dd>{li(bounds)}</dd><dt>How acceptance works</dt><dd>{esc(accept)}</dd></dl>
 <div class="acts"><a class="btn" href="../contact/">{cta}</a></div></div>'''
-services = '''<section class="tight"><div class="wrap"><p class="crumb"><a href="../">MAKRENS Consulting</a> / Services</p><h1>Services</h1>
+services = '''<section class="phead"><div class="wrap"><p class="crumb"><a href="../">MAKRENS Consulting</a> / Services</p><h1>Services</h1>
 <p class="lead">We lead with process assessment and workflow automation. Websites and business tools support them. Delivery dates depend on the agreed scope, access, inputs and our capacity, and are set in each proposal.</p></div></section>
 <div class="wrap">''' + svc('process-clarity', 'Process Clarity Sprint', 'Small teams whose work crosses several people, tools or approvals, such as small manufacturers and distributors, professional service firms and recruitment or staffing teams.', 'Everyone agrees the process is slow, but nobody has a shared picture of where the time goes.',
  ['One workflow examined', 'Discovery discussion', 'Current-state map', 'Bottleneck register', 'Proposed future-state map', 'Prioritised implementation brief', 'Walkthrough and one revision'],
@@ -169,24 +180,26 @@ services = '''<section class="tight"><div class="wrap"><p class="crumb"><a href=
 write('services', page('services', 'Services | MAKRENS Consulting', 'Process Clarity Sprint, Workflow Automation Pilot, websites and business tools, and ongoing care from MAKRENS Consulting.', services, 'services/'))
 
 # ---------------- Approach ----------------
-approach = '''<section><div class="wrap"><p class="crumb"><a href="../">MAKRENS Consulting</a> / Approach</p><h1>Clear scope. Visible progress. Understandable handover.</h1>
-<p class="lead">Every engagement follows the same six steps, so you always know where things stand.</p>
-<ol class="steps"><li><b>Discover</b><span>A short conversation about what happens today and why it hurts.</span></li><li><b>Map</b><span>We draw the real workflow, including the workarounds.</span></li><li><b>Agree</b><span>We write down scope, exclusions and how we will both know it works.</span></li><li><b>Build</b><span>We implement the agreed piece and show progress along the way.</span></li><li><b>Validate</b><span>We test against what was agreed, including what happens when something goes wrong.</span></li><li><b>Hand over</b><span>We explain how it works so your team can run it.</span></li></ol></div></section>
-<section class="alt"><div class="wrap"><h2>What a proposal contains</h2><div class="grid4"><div class="card"><h3>Deliverables</h3><p>What you receive.</p></div><div class="card"><h3>Exclusions</h3><p>What is not included.</p></div><div class="card"><h3>Acceptance checks</h3><p>How we both decide it is done.</p></div><div class="card"><h3>Third-party costs</h3><p>Licences, hosting or usage charges, listed separately.</p></div></div>
+approach = '''<section class="phead"><div class="wrap"><p class="crumb"><a href="../">MAKRENS Consulting</a> / Approach</p><h1>Clear scope. Visible progress. Understandable handover.</h1>
+<p class="lead">Every engagement follows the same six steps, so you always know where things stand.</p></div></section>
+<section class="light"><div class="wrap split"><div><ol class="steps" style="grid-template-columns:1fr;margin-top:0;row-gap:22px"><li><b>Discover</b><span>A short conversation about what happens today and why it hurts.</span></li><li><b>Map</b><span>We draw the real workflow, including the workarounds.</span></li><li><b>Agree</b><span>We write down scope, exclusions and how we will both know it works.</span></li><li><b>Build</b><span>We implement the agreed piece and show progress along the way.</span></li><li><b>Validate</b><span>We test against what was agreed, including what happens when something goes wrong.</span></li><li><b>Hand over</b><span>We explain how it works so your team can run it.</span></li></ol></div>
+<figure class="photo rv"><img src="../img/meeting-board.jpg" alt="Colleagues planning a workflow together at a whiteboard" width="1200" height="900" loading="lazy"></figure></div></section>
+<section class="white"><div class="wrap"><h2>What a proposal contains</h2><div class="grid4"><div class="card rv"><h3>Deliverables</h3><p>What you receive.</p></div><div class="card rv"><h3>Exclusions</h3><p>What is not included.</p></div><div class="card rv"><h3>Acceptance checks</h3><p>How we both decide it is done.</p></div><div class="card rv"><h3>Third-party costs</h3><p>Licences, hosting or usage charges, listed separately.</p></div></div>
 <p class="lead" style="margin-top:24px">Delivery dates depend on the agreed scope, access, inputs and capacity. We do not publish fixed timelines before we understand your workflow.</p></div></section>
-<section><div class="wrap"><h2>Which workflow would you like to simplify?</h2><div class="acts"><a class="btn" href="../contact/">Discuss your workflow</a></div></div></section>'''
+<section class="band"><div class="wrap"><h2>Which workflow would you like to simplify?</h2><div class="acts"><a class="btn" href="../contact/">Discuss your workflow</a></div></div></section>'''
 write('approach', page('approach', 'Approach | MAKRENS Consulting', 'How MAKRENS Consulting works: discover, map, agree, build, validate and hand over, with scope and acceptance agreed in writing.', approach, 'approach/'))
 
 # ---------------- About ----------------
-about = '''<section><div class="wrap"><p class="crumb"><a href="../">MAKRENS Consulting</a> / About</p><h1>About MAKRENS Consulting</h1>
-<p class="lead">MAKRENS Consulting applies a simple purpose to business operations: reduce friction and enable smoother flows. We focus on practical improvements to everyday processes and digital tools that teams can understand and maintain. MAKRENS Consulting is part of the wider MAKRENS brand.</p>
-<p><a class="btn ghost" href="/" data-site="parent">Visit MAKRENS</a></p></div></section>'''
+about = '''<section class="phead"><div class="wrap"><p class="crumb"><a href="../">MAKRENS Consulting</a> / About</p><h1>About MAKRENS Consulting</h1></div></section>
+<section class="light"><div class="wrap split"><div><p class="lead" style="color:var(--ink)">MAKRENS Consulting applies a simple purpose to business operations: reduce friction and enable smoother flows. We focus on practical improvements to everyday processes and digital tools that teams can understand and maintain. MAKRENS Consulting is part of the wider MAKRENS brand.</p>
+<p><a class="btn ghost" href="/" data-site="parent">Visit MAKRENS</a></p></div>
+<figure class="photo rv"><img src="../img/team-table.jpg" alt="A small team reviewing documents around a table" width="1200" height="900" loading="lazy"></figure></div></section>'''
 write('about', page('about', 'About | MAKRENS Consulting', 'MAKRENS Consulting applies one purpose to business operations: reduce friction and enable smoother flows.', about, 'about/'))
 
 # ---------------- Contact ----------------
-contact = f'''<section><div class="wrap"><p class="crumb"><a href="../">MAKRENS Consulting</a> / Contact</p><h1>Which workflow would you like to simplify?</h1>
-<p class="lead">Tell us what happens today, the tools involved and what a better outcome would look like.</p>
-<div class="card" style="max-width:720px;margin-top:24px"><h2 style="font-size:23px;font-weight:600">Send us an email</h2>
+contact = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="../">MAKRENS Consulting</a> / Contact</p><h1>Which workflow would you like to simplify?</h1>
+<p class="lead">Tell us what happens today, the tools involved and what a better outcome would look like.</p></div></section>
+<section class="light"><div class="wrap"><div class="card" style="max-width:720px;margin-top:24px"><h2 style="font-size:23px;font-weight:600">Send us an email</h2>
 <p>This opens your email app with a short template. Nothing is sent until you send it.</p>
 <p><a class="btn" href="{MAILTO}">Write your enquiry</a></p>
 <p>Or write to <a href="mailto:{EMAIL}">{EMAIL}</a> and include:</p>
@@ -196,7 +209,8 @@ contact = f'''<section><div class="wrap"><p class="crumb"><a href="../">MAKRENS 
 write('contact', page('contact', 'Contact | MAKRENS Consulting', 'Tell MAKRENS Consulting which workflow you would like to simplify.', contact, 'contact/'))
 
 # ---------------- Privacy ----------------
-priv = f'''<section><div class="wrap" style="max-width:760px"><p class="crumb"><a href="../">MAKRENS Consulting</a> / Enquiry privacy notice</p><h1>Enquiry privacy notice</h1>
+priv = f'''<section class="phead"><div class="wrap"><p class="crumb"><a href="../">MAKRENS Consulting</a> / Enquiry privacy notice</p><h1>Enquiry privacy notice</h1></div></section>
+<section class="light"><div class="wrap" style="max-width:760px">
 <p class="muted">Draft for owner review. Describes how this website works today.</p>
 <h2>What this website does</h2><p>This website has no sign-in, no contact form, no advertising and no analytics. It does not set cookies of its own. Pages and fonts are served from the website itself.</p>
 <h2>When you email us</h2><p>If you write to <a href="mailto:{EMAIL}">{EMAIL}</a>, we receive the details you choose to include, such as your name, business email and a description of your workflow. We use them to reply to you and to scope any work you ask about. Please do not send passwords, identity documents or confidential client information.</p>
@@ -206,20 +220,20 @@ priv = f'''<section><div class="wrap" style="max-width:760px"><p class="crumb"><
 write('privacy', page('privacy', 'Enquiry privacy notice | MAKRENS Consulting', 'How MAKRENS Consulting handles enquiry emails.', priv))
 
 # ---------------- Demonstration ----------------
-demo = """<section class="tight"><div class="wrap"><p class="crumb"><a href="../">MAKRENS Consulting</a> / Demonstrations</p><h1>Purchase-request workflow</h1>
-<p><span class="sample">Illustrative demonstration using fictional data. Not a client project.</span></p>
-<h2 style="margin-top:28px">The friction</h2><p class="lead">Purchase requests arrive by message. Nobody can see what is waiting, who approved what, or whether the requester was told.</p>
+demo = """<section class="phead"><div class="wrap"><p class="crumb"><a href="../">MAKRENS Consulting</a> / Demonstrations</p><h1>Purchase-request workflow</h1>
+<p><span class="sample">Illustrative demonstration using fictional data. Not a client project.</span></p></div></section>
+<section class="light"><div class="wrap"><h2>The friction</h2><p class="lead">Purchase requests arrive by message. Nobody can see what is waiting, who approved what, or whether the requester was told.</p>
 <h2>The change</h2><p class="lead">One place to submit, one queue to review, one record of what happened, and a clear fallback when a notification does not arrive.</p>
 <h2>What you can try</h2><p class="muted">Switch role, submit a request, approve or reject it, simulate a failed notification and recover from it, then export the record. Everything stays in this page; nothing is stored or sent anywhere.</p>
 <div class="row" style="margin:16px 0"><label for="role" style="margin:0">You are the</label><select id="role" style="width:auto"><option value="requester">Requester (Asha)</option><option value="approver">Approver (Ravi)</option></select>
 <label style="margin:0 0 0 12px;display:flex;gap:8px;align-items:center"><input type="checkbox" id="fail" style="width:auto"> Simulate a failed notification</label></div>
-<div class="demo"><div class="card"><h3>Submit a request</h3><form id="f" novalidate>
+<div class="demo"><div class="card rv"><h3>Submit a request</h3><form id="f" novalidate>
 <label for="item">Item</label><input id="item" maxlength="60" autocomplete="off"><p class="err" id="e-item"></p>
 <label for="amt">Amount (fictional, INR)</label><input id="amt" inputmode="numeric" maxlength="8" autocomplete="off"><p class="err" id="e-amt"></p>
 <label for="why">Reason</label><textarea id="why" maxlength="200"></textarea><p class="err" id="e-why"></p>
 <button class="btn" type="submit" id="send">Submit request</button><p class="status" id="msg" role="status"></p></form></div>
-<div class="card"><h3>Review queue</h3><label for="rej">Reason (needed to reject)</label><input id="rej" maxlength="120" autocomplete="off"><div class="scroll" style="margin-top:12px"><table><thead><tr><th>Item</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div><p class="status" id="qmsg" role="status"></p></div></div>
-<div class="demo" style="grid-template-columns:1fr 1fr"><div class="card"><h3>Activity record</h3><ol class="log" id="log"></ol></div><div class="card"><h3>Export</h3><p class="muted">Downloads the fictional records above as a CSV file.</p><button class="btn ghost" type="button" id="export">Export CSV</button></div></div>
+<div class="card rv"><h3>Review queue</h3><label for="rej">Reason (needed to reject)</label><input id="rej" maxlength="120" autocomplete="off"><div class="scroll" style="margin-top:12px"><table><thead><tr><th>Item</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead><tbody id="rows"></tbody></table></div><p class="status" id="qmsg" role="status"></p></div></div>
+<div class="demo" style="grid-template-columns:1fr 1fr"><div class="card rv"><h3>Activity record</h3><ol class="log" id="log"></ol></div><div class="card rv"><h3>Export</h3><p class="muted">Downloads the fictional records above as a CSV file.</p><button class="btn ghost" type="button" id="export">Export CSV</button></div></div>
 <h2 style="margin-top:36px">Limits</h2><ul class="muted"><li>This is an interactive prototype in your browser. It is not a production system and connects to no real tool.</li><li>Roles here are a simple switch for demonstration, not real sign-in.</li><li>No savings or results are implied.</li></ul>
 <div class="acts"><a class="btn" href="../contact/">Discuss your workflow</a></div></div></section>"""
 write('demo', page('demo', 'Demonstration | MAKRENS Consulting', 'Try a purchase-request workflow built with fictional data. An illustrative demonstration, not a client project.', demo, 'demo/', '<script src="../js/demo.js"></script>'))

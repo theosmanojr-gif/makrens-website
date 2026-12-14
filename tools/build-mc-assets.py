@@ -10,7 +10,7 @@ from PIL import Image
 
 OUT = os.path.join(os.path.dirname(__file__), '..', 'consulting', 'brand')
 FONTS = os.path.join(os.path.dirname(__file__), '..', 'fonts')
-NAVY, TEAL = '#123F52', '#147D7A'
+NAVY, TEAL, TEAL_DARKBG = '#13263D', '#C26A12', '#E8A04A'
 # Cap height 56 (y 4..60 including stroke). M: upright stems and a centred V. C: open ring, opening on the right.
 M = 'M8 60V8L30 40L52 8V60'
 C = 'M108.4 16.6A24 24 0 1 0 108.4 47.4'
@@ -26,7 +26,7 @@ def write(name, text):
 
 VB = '0 0 122 64'
 write('mc-mark.svg', svg(mark(NAVY, TEAL), VB, 'MAKRENS Consulting MC mark'))
-write('mc-mono.svg', svg(mark('#102A43', '#102A43'), VB, 'MAKRENS Consulting MC mark, one colour'))
+write('mc-mono.svg', svg(mark('#0B1626', '#0B1626'), VB, 'MAKRENS Consulting MC mark, one colour'))
 write('mc-reversed.svg', svg(f'<rect width="122" height="64" fill="{NAVY}"/>' + mark('#FFFFFF', '#FFFFFF'), VB, 'MAKRENS Consulting MC mark, reversed'))
 
 def outline(fontfile, text, size, x, y, tracking=0):
@@ -48,7 +48,7 @@ write('mc-lockup.svg', svg(lockup(NAVY, TEAL), f'0 0 {W} 64', 'MAKRENS Consultin
 write('mc-lockup-reversed.svg', svg(lockup('#FFFFFF', '#FFFFFF', NAVY), f'0 0 {W} 64', 'MAKRENS Consulting'))
 
 # Square master for favicon / app icon: navy tile, white M, pale teal C, clear area >= one stroke.
-sq = f'<rect width="128" height="128" rx="22" fill="{NAVY}"/><g transform="translate(3 32) scale(1)">' + mark('#FFFFFF', '#6FD3CF') + '</g>'
+sq = f'<rect width="128" height="128" rx="22" fill="{NAVY}"/><g transform="translate(3 32) scale(1)">' + mark('#FFFFFF', '#E8A04A') + '</g>'
 write('mc-square.svg', svg(sq, '0 0 128 128', 'MC'))
 write('favicon.svg', svg(sq, '0 0 128 128', 'MC'))
 
