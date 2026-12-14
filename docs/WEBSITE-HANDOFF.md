@@ -71,3 +71,6 @@ Branch: `consulting-preview` (nothing here is published; `main` is untouched and
 
 ## Consulting theme (updated)
 MAKRENS Consulting now has its own look: deep ink and amber (#0B1626, #13263D, #C26A12 / #E8A04A on dark), Lato headlines, photographs in `consulting/img/` (credit: Yan Krukau, Edmond Dantes, Artem Podrez on Pexels; they illustrate the work, not clients), and motion in `consulting/js/motion.js` plus CSS (flow diagram, before/after, timeline). Motion respects prefers-reduced-motion; content is visible without JS. No metrics or counters.
+
+### Theme v3 (supersedes the ink/amber note above)
+Operations-desk look: warm paper #F5F2EB, ink #1C2024, one rust accent #A8401A, IBM Plex Sans and Mono (OFL, in consulting/fonts). Ledger-style hairline rules and mono section numbers are the signature. No gradients, glows, shadows or looping animation; motion is a one-time entrance, a once-drawn connected path, and a short scroll fade, all off under reduced motion.

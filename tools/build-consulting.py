@@ -42,7 +42,7 @@ def page(path, title, desc, body, current=None, extra_js=''):
 <head><meta charset="utf-8"><script>document.documentElement.classList.add("js")</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(title)}</title><meta name="description" content="{esc(desc)}">{robots}
-<meta name="theme-color" content="#0B1626">
+<meta name="theme-color" content="#F5F2EB">
 <link rel="icon" href="{up}brand/favicon.svg" type="image/svg+xml"><link rel="icon" href="{up}brand/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="{up}brand/apple-touch-icon.png">
 <link rel="canonical" href="{canon}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="MAKRENS Consulting"><meta property="og:url" content="{canon}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta name="twitter:card" content="summary">
@@ -72,61 +72,61 @@ def write(path, content):
 
 # ---------------- Home ----------------
 home = '''
-<section class="hero dark" aria-labelledby="h1"><div class="wrap g">
-<div><p class="eyebrow">MAKRENS Consulting</p><h1 id="h1">Simplify the work that slows your business down.</h1>
-<p class="lead">We help small businesses improve processes, connect everyday tools and build practical digital solutions. Start with one workflow, agree on a useful outcome and build from there.</p>
-<div class="acts"><a class="btn" href="contact/">Discuss your workflow</a><a class="btn ghost" href="services/">Explore services</a></div></div>
-<figure class="pipe" aria-label="Illustration: a request moves to an approval step and is then completed and recorded"><span class="dot" aria-hidden="true"></span>
-<ol><li>Request submitted</li><li>Approval <span class="st" aria-hidden="true"><b>Approved</b><span>In review</span><span>Approved</span></span></li><li>Completed and recorded</li></ol>
-<figcaption>Illustrative flow, not a client result.</figcaption></figure>
+<section class="hero" aria-labelledby="h1"><div class="wrap g">
+<div><h1 id="h1" class="entry">Fewer steps between a request and a result</h1>
+<p class="lead entry d1">We map how work really moves through your business, then remove the steps that slow it down: repeated entry, lost approvals, reports built by hand.</p>
+<div class="acts entry d2"><a class="btn" href="contact/">Discuss your workflow</a><a class="btn ghost" href="services/">See services</a></div></div>
+<figure class="record entry d2" aria-label="Illustration of a purchase request moving from submission to approval to a recorded result">
+<header><span>Purchase request</span><span>Example</span></header>
+<ol><li><span class="n">01</span><span><b>Submitted</b><small>Label printer, INR 6,500</small></span><span class="t">10:42</span></li>
+<li><span class="n">02</span><span><b>Approved</b><small>By the approver, with a reason on file</small></span><span class="t">11:05</span></li>
+<li><span class="n">03</span><span><b>Recorded</b><small>Requester informed, record kept</small></span><span class="stamp">Done</span></li></ol>
+<figcaption>Illustrative record, not a client result.</figcaption></figure>
 </div></section>
 
-<section class="light" aria-labelledby="stuck-h"><div class="wrap">
-<p class="eyebrow rv">The problem</p><h2 id="stuck-h" class="rv">Where is work getting stuck?</h2>
-<div class="grid4">
-<div class="card rv d1">{IC_COPY}<h3>Repeated data entry</h3><p>The same details typed into several places.</p></div>
-<div class="card rv d2">{IC_MSG}<h3>Approvals lost in messages</h3><p>Nobody is sure who has said yes.</p></div>
-<div class="card rv d3">{IC_REPORT}<h3>Reports assembled by hand</h3><p>Hours of copying before anyone can read the numbers.</p></div>
-<div class="card rv d3">{IC_CHASE}<h3>Updates that need constant chasing</h3><p>Progress depends on someone remembering to ask.</p></div>
-</div>
-<p class="lead rv" style="margin-top:28px">We find the unnecessary steps and missing connections, then agree on a practical improvement.</p>
+<section aria-labelledby="stuck-h"><div class="wrap">
+<p class="eyebrow rv" data-n="01">Where work gets stuck</p><h2 id="stuck-h" class="rv">Most delays are small and repeated</h2>
+<ul class="rows rv">
+<li><h3>Repeated data entry</h3><p>The same details typed into several places, so errors creep in and nobody trusts the copy.</p></li>
+<li><h3>Approvals lost in messages</h3><p>Nobody is sure who has said yes, so work waits or is done twice.</p></li>
+<li><h3>Reports assembled by hand</h3><p>Hours of copying before anyone can read the numbers.</p></li>
+<li><h3>Updates that need chasing</h3><p>Progress depends on someone remembering to ask.</p></li></ul>
 <div class="ba rv">
-<figure><figcaption>Today</figcaption><svg class="tang" viewBox="0 0 320 200" role="img" aria-label="Illustration: four tools joined by tangled, crossing connections"><g><path d="M70 40C140 40 150 150 240 150"/><path d="M70 150C140 150 150 40 240 40"/><path d="M70 40C100 90 220 90 240 40"/><path d="M70 150C110 100 210 100 240 150"/><path d="M70 40C60 100 60 100 70 150"/></g>
-<g class="box"><rect class="box" x="20" y="22" width="86" height="36" rx="8"/><rect class="box" x="214" y="22" width="86" height="36" rx="8"/><rect class="box" x="20" y="132" width="86" height="36" rx="8"/><rect class="box" x="214" y="132" width="86" height="36" rx="8"/></g>
+<figure><figcaption>Today</figcaption><svg class="tang" viewBox="0 0 320 190" role="img" aria-label="Four tools joined by tangled, crossing connections"><g><path d="M63 40C140 40 150 150 257 150"/><path d="M63 150C140 150 150 40 257 40"/><path d="M63 40C100 90 220 90 257 40"/><path d="M63 150C110 100 210 100 257 150"/><path d="M40 58C34 100 34 100 40 132"/></g>
+<rect class="box" x="20" y="22" width="86" height="36" rx="4"/><rect class="box" x="214" y="22" width="86" height="36" rx="4"/><rect class="box" x="20" y="132" width="86" height="36" rx="4"/><rect class="box" x="214" y="132" width="86" height="36" rx="4"/>
 <text x="63" y="45" text-anchor="middle">Email</text><text x="257" y="45" text-anchor="middle">Spreadsheet</text><text x="63" y="155" text-anchor="middle">Chat</text><text x="257" y="155" text-anchor="middle">Paper form</text></svg></figure>
-<figure><figcaption>Connected</figcaption><svg class="lane" viewBox="0 0 320 200" role="img" aria-label="Illustration: the same steps joined by one clear path ending in a check"><path class="line" d="M40 100H280"/><g class="box"><rect class="box" x="14" y="82" width="60" height="36" rx="8"/><rect class="box" x="130" y="82" width="60" height="36" rx="8"/><rect class="box" x="246" y="82" width="60" height="36" rx="8"/></g>
-<text x="44" y="105" text-anchor="middle">Enter</text><text x="160" y="105" text-anchor="middle">Approve</text><text x="276" y="105" text-anchor="middle">Done</text><path class="tick" d="M266 146l8 8 16-18"/></svg></figure>
+<figure><figcaption>Connected</figcaption><svg class="lane" viewBox="0 0 320 190" role="img" aria-label="The same steps joined by one clear path ending in a check"><path class="line" d="M74 95H130M190 95H246"/><rect class="box" x="14" y="77" width="60" height="36" rx="4"/><rect class="box" x="130" y="77" width="60" height="36" rx="4"/><rect class="box" x="246" y="77" width="60" height="36" rx="4"/>
+<text x="44" y="100" text-anchor="middle">Enter</text><text x="160" y="100" text-anchor="middle">Approve</text><text x="276" y="100" text-anchor="middle">Done</text><path class="tick" d="M266 142l8 8 16-18"/></svg></figure>
 </div><p class="muted rv" style="font-size:14px;margin-top:10px">Illustrative diagrams, not client work.</p>
 </div></section>
 
-<section class="white" id="services" aria-labelledby="svc-h"><div class="wrap split">
-<figure class="photo rv"><img src="img/two-laptops.jpg" alt="Two colleagues working side by side on laptops" width="1200" height="900" loading="lazy"></figure>
-<div><p class="eyebrow rv">Services</p><h2 id="svc-h" class="rv">Three ways we work with you.</h2>
-<ul class="ticks rv d1"><li><b>Understand the process.</b> Map the workflow and prioritise changes. <a class="more" href="services/#process-clarity">Process Clarity Sprint</a></li>
-<li><b>Connect the workflow.</b> Implement a small automation with clear exception handling. <a class="more" href="services/#automation-pilot">Workflow Automation Pilot</a></li>
-<li><b>Build the right digital tool.</b> Create a useful website, dashboard or carefully scoped portal. <a class="more" href="services/#websites-tools">Websites and business tools</a></li></ul>
-<div class="acts rv d2"><a class="btn ghost" href="services/" style="color:var(--navy);border-color:var(--navy)">See every service</a></div></div>
+<section class="alt" id="services" aria-labelledby="svc-h"><div class="wrap split">
+<figure class="photo rv"><img src="img/colleagues-laptop.jpg" alt="Two colleagues reviewing work on a laptop" width="1200" height="900" loading="lazy"></figure>
+<div><p class="eyebrow rv" data-n="02">Services</p><h2 id="svc-h" class="rv">Three ways we can help</h2>
+<ul class="ticks rv"><li><b>Understand the process.</b> Map the workflow and rank the changes. <a href="services/#process-clarity">Process Clarity Sprint</a></li>
+<li><b>Connect the workflow.</b> Build one small automation with clear exception handling. <a href="services/#automation-pilot">Workflow Automation Pilot</a></li>
+<li><b>Build the right tool.</b> A website, dashboard or carefully scoped portal. <a href="services/#websites-tools">Websites and business tools</a></li></ul>
+<div class="acts rv"><a class="btn ghost" href="services/">See every service</a></div></div>
 </div></section>
 
-<section class="light" aria-labelledby="app-h"><div class="wrap">
-<p class="eyebrow rv">Approach</p><h2 id="app-h" class="rv">Clear scope. Visible progress. Understandable handover.</h2>
-<ol class="steps rv"><li><b>Discover</b><span>Hear what happens today.</span></li><li><b>Map</b><span>Draw the real workflow.</span></li><li><b>Agree</b><span>Fix scope and checks.</span></li><li><b>Build</b><span>Implement the agreed piece.</span></li><li><b>Validate</b><span>Test against the agreement.</span></li><li><b>Hand over</b><span>Explain it so your team can run it.</span></li></ol>
-<p class="lead rv" style="margin-top:28px">Proposals set out deliverables, exclusions, acceptance checks and third-party costs before implementation.</p>
-<p><a class="more" href="approach/" style="font-weight:900;border-bottom:2px solid var(--amber-l);text-decoration:none">How we work, in detail</a></p>
+<section aria-labelledby="app-h"><div class="wrap">
+<p class="eyebrow rv" data-n="03">Approach</p><h2 id="app-h" class="rv">Clear scope, visible progress, a handover you can follow</h2>
+<ol class="steps rv"><li><b>Discover</b><span>Hear what happens today.</span></li><li><b>Map</b><span>Draw the real workflow.</span></li><li><b>Agree</b><span>Fix scope and checks in writing.</span></li><li><b>Build</b><span>Implement the agreed piece.</span></li><li><b>Validate</b><span>Test against the agreement.</span></li><li><b>Hand over</b><span>Explain it so your team can run it.</span></li></ol>
+<p class="lead rv" style="margin-top:24px">Proposals list deliverables, exclusions, acceptance checks and third-party costs before any work starts. <a href="approach/">How we work</a></p>
 </div></section>
 
-<section class="dark" aria-labelledby="demo-h"><div class="wrap split">
-<div><p class="eyebrow rv">Demonstration</p><h2 id="demo-h" class="rv">See how a workflow can change.</h2>
-<p class="lead rv d1">A purchase-request workflow you can try yourself: submit, review, approve or reject, and inspect the record.</p>
-<p class="rv d1"><span class="sample">Illustrative demonstration using fictional data. Not a client project.</span></p>
-<div class="acts rv d2"><a class="btn" href="demo/">Try the demonstration</a></div></div>
-<div class="mock rv d1" aria-hidden="true"><div class="row"><span>Standing desk <small>Requested by Asha</small></span><span class="st2"><span class="pill">pending</span><span class="pill app">approved</span></span></div><div class="row"><span>Label printer <small>Requested by Asha</small></span><span class="pill app">approved</span></div><div class="row"><span>Monitor <small>Requested by Asha</small></span><span class="pill rej">rejected</span></div></div>
+<section class="alt" aria-labelledby="demo-h"><div class="wrap split">
+<div><p class="eyebrow rv" data-n="04">Demonstration</p><h2 id="demo-h" class="rv">Try a workflow yourself</h2>
+<p class="lead rv">A purchase-request process you can use: submit, review, approve or reject, and read the record afterwards.</p>
+<p class="rv"><span class="sample">Fictional data. Not a client project.</span></p>
+<div class="acts rv"><a class="btn" href="demo/">Open the demonstration</a></div></div>
+<div class="ledger rv" aria-hidden="true"><div class="row"><span>Standing desk<small>Requested by Asha</small></span><span class="pill">pending</span></div><div class="row"><span>Label printer<small>Requested by Asha</small></span><span class="pill app">approved</span></div><div class="row"><span>Monitor<small>Requested by Asha</small></span><span class="pill rej">rejected</span></div></div>
 </div></section>
 
 <section class="band" aria-labelledby="close-h"><div class="wrap">
-<h2 id="close-h" class="rv">Which workflow would you like to simplify?</h2>
-<p class="lead rv d1">Tell us what happens today, the tools involved and what a better outcome would look like.</p>
-<div class="acts rv d2"><a class="btn" href="contact/">Discuss your workflow</a></div>
+<h2 id="close-h">Which workflow would you like to simplify?</h2>
+<p class="lead">Tell us what happens today, the tools involved and what a better outcome would look like.</p>
+<div class="acts"><a class="btn" href="contact/">Discuss your workflow</a></div>
 </div></section>
 '''
 for _k,_v in list(globals().items()):
