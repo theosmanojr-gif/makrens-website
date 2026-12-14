@@ -9,6 +9,26 @@ NOINDEX = True                              # preview: keep out of search engine
 EMAIL = 'contact@makrens.com'               # candidate address, delivery not yet tested.
 esc = html.escape
 MARK = '<svg viewBox="0 0 122 64" aria-hidden="true" focusable="false"><g fill="none" stroke-width="8" stroke-linejoin="round"><path d="M8 60V8L30 40L52 8V60" stroke="#123F52"/><path d="M108.4 16.6A24 24 0 1 0 108.4 47.4" stroke="#147D7A"/></g></svg>'
+
+def icon(d): return '<svg class="ico" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false" fill="none" stroke="#147D7A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">%s</svg>' % d
+IC_COPY = icon('<rect x="4" y="9" width="14" height="18" rx="2"/><path d="M10 5h14a2 2 0 0 1 2 2v16"/><path d="M8 15h6M8 20h6"/>')
+IC_MSG = icon('<path d="M5 7h22v14H14l-6 5v-5H5z"/><path d="M12 12h8M12 16h5"/>')
+IC_REPORT = icon('<rect x="5" y="5" width="22" height="22" rx="2"/><path d="M10 21v-5M16 21V11M22 21v-8"/>')
+IC_CHASE = icon('<path d="M16 6a10 10 0 1 0 10 10"/><path d="M26 6v6h-6"/><path d="M16 11v5l3 2"/>')
+IC_MAP = icon('<circle cx="7" cy="9" r="3"/><circle cx="25" cy="9" r="3"/><circle cx="16" cy="25" r="3"/><path d="M9.5 10.5l5 11M22.5 10.5l-5 11M10 9h12"/>')
+IC_LINK = icon('<rect x="3" y="11" width="10" height="10" rx="2"/><rect x="19" y="11" width="10" height="10" rx="2"/><path d="M13 16h6"/>')
+IC_TOOL = icon('<rect x="4" y="6" width="24" height="18" rx="2"/><path d="M4 12h24M9 9h.01M13 9h.01M9 18h8"/>')
+# Hero diagram: request -> approval -> completed, vertical so it reads at any width.
+FLOW_SVG = '''<svg class="flowsvg" viewBox="0 0 360 330" role="img" aria-labelledby="fl-t"><title id="fl-t">Illustration: a request moves to an approval step and is then completed and recorded</title>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9z" fill="#123F52"/></marker></defs>
+<g font-family="Lato,system-ui,sans-serif" font-size="16" fill="#102A43">
+<rect x="20" y="16" width="320" height="64" rx="12" fill="#fff" stroke="#D9E4E8" stroke-width="2"/><circle cx="52" cy="48" r="9" fill="#147D7A"/><text x="76" y="54" font-weight="700">Request submitted</text>
+<path d="M180 82V122" stroke="#123F52" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="20" y="126" width="320" height="64" rx="12" fill="#fff" stroke="#D9E4E8" stroke-width="2"/><circle cx="52" cy="158" r="9" fill="#123F52"/><text x="76" y="164" font-weight="700">Approval</text><rect x="236" y="144" width="88" height="28" rx="14" fill="#e4f2f1"/><text x="248" y="163" font-size="13" font-weight="700" fill="#123F52">In review</text>
+<path d="M180 192V232" stroke="#123F52" stroke-width="2.5" marker-end="url(#ar)"/>
+<rect x="20" y="236" width="320" height="64" rx="12" fill="#fff" stroke="#D9E4E8" stroke-width="2"/><circle cx="52" cy="268" r="9" fill="#2f9e5f"/><text x="76" y="274" font-weight="700">Completed and recorded</text>
+</g></svg>'''
+
 NAV = [('services/', 'Services'), ('approach/', 'Approach'), ('demo/', 'Demonstrations'), ('about/', 'About'), ('contact/', 'Contact')]
 MAILTO = 'mailto:%s?subject=%s&body=%s' % (EMAIL, 'MAKRENS%20Consulting%20enquiry', 'Name:%0ABusiness%20email:%0AOrganisation%20(optional):%0A%0AWhat%20happens%20today:%0A%0ATools%20involved:%0A%0AWhat%20a%20better%20outcome%20would%20look%20like:%0A%0ATiming%20(optional):%0A')
 
@@ -56,16 +76,16 @@ home = '''
 <div><p class="eyebrow">MAKRENS Consulting</p><h1 id="h1">Simplify the work that slows your business down.</h1>
 <p class="lead">We help small businesses improve processes, connect everyday tools and build practical digital solutions. Start with one workflow, agree on a useful outcome and build from there.</p>
 <div class="acts"><a class="btn" href="contact/">Discuss your workflow</a><a class="btn ghost" href="services/">Explore services</a></div></div>
-<div class="flow" role="group" aria-label="Illustration of a request moving to approval and completion"><ol><li>Request submitted</li><li>Approval</li><li>Completed and recorded</li></ol><p>Illustrative flow, not a client result.</p></div>
+<figure class="flow">'''+FLOW_SVG+'''<figcaption>Illustrative flow, not a client result.</figcaption></figure>
 </div></section>
 
 <section class="alt" aria-labelledby="stuck-h"><div class="wrap">
 <h2 id="stuck-h">Where is work getting stuck?</h2>
 <div class="grid4">
-<div class="card"><h3>Repeated data entry</h3><p>The same details typed into several places.</p></div>
-<div class="card"><h3>Approvals lost in messages</h3><p>Nobody is sure who has said yes.</p></div>
-<div class="card"><h3>Reports assembled by hand</h3><p>Hours of copying before anyone can read the numbers.</p></div>
-<div class="card"><h3>Updates that need constant chasing</h3><p>Progress depends on someone remembering to ask.</p></div>
+<div class="card">{IC_COPY}<h3>Repeated data entry</h3><p>The same details typed into several places.</p></div>
+<div class="card">{IC_MSG}<h3>Approvals lost in messages</h3><p>Nobody is sure who has said yes.</p></div>
+<div class="card">{IC_REPORT}<h3>Reports assembled by hand</h3><p>Hours of copying before anyone can read the numbers.</p></div>
+<div class="card">{IC_CHASE}<h3>Updates that need constant chasing</h3><p>Progress depends on someone remembering to ask.</p></div>
 </div>
 <p class="lead" style="margin-top:28px">We find the unnecessary steps and missing connections, then agree on a practical improvement.</p>
 </div></section>
@@ -73,9 +93,9 @@ home = '''
 <section id="services" aria-labelledby="svc-h"><div class="wrap">
 <h2 id="svc-h">Three ways we work with you.</h2>
 <div class="grid3">
-<div class="card"><h3>Understand the process</h3><p>Map the workflow and prioritise changes.</p><a class="more" href="services/#process-clarity">Process Clarity Sprint</a></div>
-<div class="card"><h3>Connect the workflow</h3><p>Implement a small automation with clear exception handling.</p><a class="more" href="services/#automation-pilot">Workflow Automation Pilot</a></div>
-<div class="card"><h3>Build the right digital tool</h3><p>Create a useful website, dashboard or carefully scoped portal.</p><a class="more" href="services/#websites-tools">Websites and business tools</a></div>
+<div class="card">{IC_MAP}<h3>Understand the process</h3><p>Map the workflow and prioritise changes.</p><a class="more" href="services/#process-clarity">Process Clarity Sprint</a></div>
+<div class="card">{IC_LINK}<h3>Connect the workflow</h3><p>Implement a small automation with clear exception handling.</p><a class="more" href="services/#automation-pilot">Workflow Automation Pilot</a></div>
+<div class="card">{IC_TOOL}<h3>Build the right digital tool</h3><p>Create a useful website, dashboard or carefully scoped portal.</p><a class="more" href="services/#websites-tools">Websites and business tools</a></div>
 </div></div></section>
 
 <section class="alt" aria-labelledby="app-h"><div class="wrap">
@@ -98,6 +118,8 @@ home = '''
 <div class="acts"><a class="btn" href="contact/">Discuss your workflow</a></div>
 </div></section>
 '''
+for _k,_v in list(globals().items()):
+    if _k.startswith('IC_'): home = home.replace('{'+_k+'}', _v)
 write('', page('', 'MAKRENS Consulting | Process improvement and workflow automation', 'MAKRENS Consulting helps small businesses simplify processes, connect everyday tools and build practical digital workflows.', home))
 
 # ---------------- Services ----------------
